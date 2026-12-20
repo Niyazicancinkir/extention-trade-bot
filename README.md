@@ -5,7 +5,7 @@ Telegram sinyal kanalındaki "fenomen" sinyallerini okur, yönünü tersine çev
 - **V1**: Telegram → Gemini → sinyali ters çevir → Binance demo.
 - **V3** (bu repo): V1'in hataları düzeltildi, üstüne **filtre** (RSI + MACD), **backtest** ve **Chrome eklentisi** eklendi.
 
-> **Yatırım tavsiyesi değildir.** Bu bir deney aracıdır; para kazandırdığı iddia edilmez. Backtest ve canlı sonuçlar, kayıplar da dahil, olduğu gibi gösterilir. Geçmiş sonuçlar gelecekteki sonuçları göstermez.
+> **Yatırım tavsiyesi değildir.** Bu bir deney aracıdır; para kazandırdığı iddia edilmez. Backtest ve canlı sonuçlar, kayıplar da dahil, olduğu gibi gösterilir. Geçmiş sonuçlar gelecekteki sonuçları göstermez. Ayrıntı: [Sorumluluk reddi](#sorumluluk-reddi).
 
 ## Nasıl çalışır?
 
@@ -112,7 +112,7 @@ Ayrıştırma: canlı botla aynı Gemini kuralları. Ücretsiz katman dakikada 1
 - Kanal adı koddan çıkarıldı.
 - Emirler spot yerine USDⓈ-M futures'a gidiyor (V1'de `BTC/USDT` spot piyasaya çözülüyordu).
 - Kaldıraç her emirde açıkça 1x ve isolated ayarlanıyor.
-- TP/SL borsaya gerçek emir olarak gidiyor (V1 sadece ekrana yazıyordu).
+- TP/SL demo hesapta borsaya emir olarak gidiyor (V1 sadece ekrana yazıyordu).
 - Binance emri reddederse `[BORSA_HATA]` yazılıyor ve işlem "Açılmadı" olarak kaydediliyor.
 - Mesaj kimliği ve saati okunuyor, aynı mesaj tekrar işlenmiyor.
 - Reklam mesajları sinyal sayılmıyor, kripto olmayan pariteler atlanıyor.
@@ -123,3 +123,12 @@ Ayrıştırma: canlı botla aynı Gemini kuralları. Ücretsiz katman dakikada 1
 - Binance API anahtarında **para çekme iznini kapalı** tut. Sadece futures işlem izni yeterli.
 - `.env`, `islem_gecmisi.xlsx`, `seen_messages.json`, `sinyal_izleri.json`, `gemini_hatalari.json`, `filtre_kararlari.jsonl` ve `sonuclar/` klasörü repoya girmez.
 - Daha önce paylaşılmış anahtarları iptal edip yenileriyle değiştir.
+
+## Sorumluluk reddi
+
+- Bu proje bir deneydir ve eğitim amaçlıdır. İçindeki hiçbir kod, çıktı, rapor ya da sonuç yatırım tavsiyesi değildir; herhangi bir kanalı takip etmeyi, tersini yapmayı ya da bir coin'i alıp satmayı önermez.
+- Yazar lisanslı bir yatırım danışmanı değildir.
+- Yazılım **olduğu gibi** verilir; doğru, eksiksiz ya da kesintisiz çalışacağına dair hiçbir garanti yoktur. Kullanımdan, değiştirilmesinden ya da başka bir hesapla çalıştırılmasından doğan her türlü kayıp ve zarar kullanıcının sorumluluğundadır.
+- Kripto para ve kaldıraçlı futures işlemleri yüksek risk taşır; yatırılan paranın tamamı kısa sürede kaybedilebilir.
+- Backtest sonuçları geçmiş fiyat verisiyle yapılan bir simülasyondur; komisyon dışındaki kayma, likidite ve borsa kesintileri gibi gerçek koşulları tam yansıtmaz.
+- Telegram kanalları yalnızca herkese açık web sayfalarından okunur; hiçbir çıktıda kanal adı yer almaz.
