@@ -1,0 +1,29 @@
+# Python cache and local tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Runtime output
+islem_gecmisi.xlsx
+*.log
+# V3: çalışma sırasında oluşan dosyalar (asla commit edilmez)
+seen_messages.json
+sinyal_izleri.json
+gemini_hatalari.json
+kanal_karnesi.json
+filtre_kararlari.jsonl
+islem_gecmisi*.xlsx
+logs/
+sonuclar/
+eklenti/*.zip

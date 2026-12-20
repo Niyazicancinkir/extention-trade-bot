@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="popup">
+  <div class="baslik">
+    <img src="ikon/16.png" alt="" width="16" height="16">
+    <b>Fenomen Filtresi</b> <span class="surum">v3.0</span>
+  </div>
+
+  <fieldset>
+    <legend>Kontrol</legend>
+    <table class="duz">
+      <tr>
+        <td><label><input type="checkbox" id="aktif"> Otomatik çalış</label></td>
+        <td class="sag"><button id="simdi">Şimdi kontrol et</button> <button id="ayarlarAc">Ayarlar...</button></td>
+      </tr>
+    </table>
+    <p id="eksik" class="uyari" hidden>Kanal ve anahtarlar girilmemiş. Ayarlar'dan gir.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Kararlar</legend>
+    <div class="liste kararlar">
+      <table class="tablo">
+        <thead><tr><th style="width:42px">Saat</th><th style="width:44px">Durum</th><th>Ayrıntı</th></tr></thead>
+        <tbody id="kayitlar"><tr><td colspan="3" class="bos">Henüz karar yok.</td></tr></tbody>
+      </table>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Log</legend>
+    <div class="liste loglar" id="loglar"><span class="bos">Henüz log yok.</span></div>
+    <table class="duz alt-dugmeler">
+      <tr>
+        <td><label><input type="checkbox" id="kaydir" checked> Sona kaydır</label></td>
+        <td class="sag"><button id="logTemizle">Temizle</button></td>
+      </tr>
+    </table>
+  </fieldset>
+
+  <div class="durum-cubugu">
+    <span id="durumHesap" class="hucre">DEMO hesap</span><span id="durumKanal" class="hucre"></span><span
+      id="aralik" class="hucre genis"></span>
+  </div>
+  <div class="dipnot">Yatırım tavsiyesi değildir.</div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* Eski usul masaüstü programı görünümü: gri pencere, çerçeveli gruplar, sistem düğmeleri. */
+body { margin: 0; background: #ece9e2; color: #000; font: 12px Tahoma, Verdana, "Segoe UI", Arial, sans-serif; }
+a { color: #0033cc; }
+button { font: 12px Tahoma, Verdana, Arial, sans-serif; padding: 2px 10px; }
+fieldset { border: 1px solid #a5a29a; margin: 6px 8px; padding: 4px 6px 6px; }
+legend { padding: 0 3px; color: #1c3f94; }
+table.duz { width: 100%; border-collapse: collapse; }
+table.duz td { padding: 2px 0; vertical-align: middle; }
+td.sag { text-align: right; white-space: nowrap; }
+.uyari { margin: 4px 0 0; padding: 3px 5px; background: #ffffe1; border: 1px solid #a5a29a; }
+.bos { color: #808080; }
+
+/* Açılır pencere */
+.popup { width: 540px; }
+.popup .baslik { padding: 5px 8px; border-bottom: 1px solid #a5a29a; background: #fff; }
+.popup .baslik img { vertical-align: -3px; margin-right: 3px; }
+.popup .surum { color: #808080; }
+.liste { background: #fff; border: 1px solid; border-color: #7f9db9; overflow-y: auto; }
+.kararlar { max-height: 190px; }
+.tablo { width: 100%; border-collapse: collapse; }
+.tablo th { position: sticky; top: 0; text-align: left; font-weight: normal; padding: 2px 4px;
+            background: #ece9e2; border-right: 1px solid #a5a29a; border-bottom: 1px solid #a5a29a; }
+.tablo td { padding: 2px 4px; vertical-align: top; border-bottom: 1px solid #ebebeb; }
+.tablo td.ayrinti { font: 11px "Courier New", Courier, monospace; white-space: pre-wrap; word-break: break-word; }
+.tablo tr.onay td.durum { color: #008000; font-weight: bold; }
+.tablo tr.hata td.durum { color: #c00000; font-weight: bold; }
+.tablo tr.red td { color: #606060; }
+.loglar { height: 210px; padding: 2px 4px; font: 11px "Courier New", Courier, monospace; }
+.log { white-space: pre-wrap; word-break: break-word; }
+.log.onay { color: #008000; }
+.log.red { color: #808080; }
+.log.hata { color: #c00000; font-weight: bold; }
+.log.ayrac { color: #000080; font-weight: bold; }
+.alt-dugmeler { margin-top: 3px; }
+.durum-cubugu { display: flex; margin: 6px 0 0; border-top: 1px solid #a5a29a; background: #ece9e2; }
+.durum-cubugu .hucre { padding: 2px 6px; border-right: 1px solid #a5a29a; white-space: nowrap; }
+.durum-cubugu .hucre:first-child { color: #008000; font-weight: bold; }
+.durum-cubugu .genis { flex: 1; border-right: 0; }
+.dipnot { padding: 2px 6px 4px; color: #808080; font-size: 11px; }
+
+/* Ayarlar sayfası */
+.ayarlar .sayfa { width: 640px; margin: 16px auto 70px; background: #ece9e2; border: 1px solid #a5a29a; padding-bottom: 6px; }
+.ayarlar .sayfa > header { padding: 6px 8px; background: #fff; border-bottom: 1px solid #a5a29a; }
+.ayarlar .sayfa > header h1 { display: inline; font-size: 13px; }
+.ayarlar .sayfa > header img { vertical-align: -6px; margin-right: 4px; }
+.ayarlar .sayfa > header .hesap { float: right; color: #008000; font-weight: bold; padding-top: 3px; }
+.ayarlar .not { margin: 6px 8px; color: #404040; }
+.ayarlar .grup { border: 1px solid #a5a29a; margin: 8px; padding: 4px 8px 6px; }
+.ayarlar .grup > h2 { font-size: 12px; font-weight: normal; color: #1c3f94; margin: -12px 0 4px; background: #ece9e2;
+                      display: inline-block; padding: 0 3px; }
+.ayarlar .alan { display: table; width: 100%; padding: 3px 0; }
+.ayarlar .alan > label, .ayarlar .alan > .ad, .ayarlar .alan > div { display: table-cell; vertical-align: top; }
+.ayarlar .alan > label, .ayarlar .alan > .ad { width: 230px; padding: 3px 8px 0 0; }
+.ayarlar .alan small { display: block; color: #606060; font-size: 11px; }
+.ayarlar input:not([type=checkbox]), .ayarlar select { font: 12px Tahoma, Verdana, Arial, sans-serif; width: 300px; padding: 1px 2px; }
+.ayarlar input[type=number] { width: 70px; }
+.ayarlar textarea { width: 100%; box-sizing: border-box; font: 11px "Courier New", monospace; }
+.ayarlar .birim { margin-left: 4px; }
+.kanal-satir { margin-bottom: 3px; }
+.kanal-satir .kanal-no { display: inline-block; width: 22px; color: #404040; }
+.kanal-satir input { width: 250px !important; }
+.kanal-satir button { margin-left: 3px; }
+.ayarlar #kanalEkle { margin-left: 22px; }
+.kaydet-cubuk { position: fixed; left: 0; right: 0; bottom: 0; background: #ece9e2; border-top: 1px solid #a5a29a; }
+.kaydet-cubuk > div { width: 640px; margin: 0 auto; padding: 6px 0; }
+.kaydet-cubuk button[type=submit] { padding: 3px 18px; }
+.kaydet-cubuk #durum { margin-left: 8px; color: #008000; }
+.kaydet-cubuk #durum.hata { color: #c00000; font-weight: bold; }

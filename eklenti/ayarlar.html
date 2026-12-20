@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Fenomen Filtresi · Ayarlar</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="ayarlar">
+<div class="sayfa">
+  <header>
+    <img src="ikon/16.png" alt="" width="16" height="16">
+    <h1>Fenomen Filtresi · Ayarlar</h1>
+    <span class="hesap">DEMO HESAP</span>
+  </header>
+  <p class="not">
+    Yatırım tavsiyesi değildir; bu bir deney aracıdır. İşlemler yalnızca Binance demo hesabında açılır.
+    Anahtarlar sadece bu tarayıcıda saklanır.
+  </p>
+
+  <form id="form">
+    <section class="grup">
+      <h2>Kaynak</h2>
+      <div class="alan">
+        <span class="ad">Telegram kanalları<small>t.me/s/ sonrasındaki ad, en fazla 10 kanal. Ekranda gizli yazılır;
+          logda K1, K2… diye görünür.</small></span>
+        <div>
+          <div id="kanallar"></div>
+          <button type="button" id="kanalEkle" class="ikincil">Kanal ekle</button>
+        </div>
+      </div>
+      <div class="alan">
+        <label for="geminiKey">Gemini API anahtarı<small>aistudio.google.com &gt; Get API key</small></label>
+        <div><input id="geminiKey" name="geminiKey" type="password" autocomplete="off" required></div>
+      </div>
+      <div class="alan">
+        <label for="geminiModel">Gemini modeli</label>
+        <div><input id="geminiModel" name="geminiModel" spellcheck="false"></div>
+      </div>
+    </section>
+
+    <section class="grup">
+      <h2>Binance futures demo</h2>
+      <div class="alan">
+        <label for="binanceKey">API anahtarı<small>demo.binance.com &gt; API Management. Para çekme izni kapalı olsun.</small></label>
+        <div><input id="binanceKey" name="binanceKey" type="password" autocomplete="off" required></div>
+      </div>
+      <div class="alan">
+        <label for="binanceSecret">API secret</label>
+        <div><input id="binanceSecret" name="binanceSecret" type="password" autocomplete="off" required></div>
+      </div>
+      <div class="alan">
+        <label for="tutarUsdt">İşlem başı tutar<small>Borsanın en küçük emir tutarının altına inmez.</small></label>
+        <div><input id="tutarUsdt" name="tutarUsdt" type="number" min="5" step="1"><span class="birim">USDT</span></div>
+      </div>
+      <div class="alan">
+        <label for="kaldirac">Kaldıraç<small>Marjin her işlemde isolated ayarlanır.</small></label>
+        <div><input id="kaldirac" name="kaldirac" type="number" min="1" max="5" step="1"><span class="birim">x (en fazla 5)</span></div>
+      </div>
+    </section>
+
+    <section class="grup">
+      <h2>Filtre</h2>
+      <div class="alan">
+        <span class="ad">Ters sinyali filtreden geçir<small>LONG: RSI &lt; üst sınır ve MACD hist &gt; 0.<br>SHORT: RSI &gt; alt sınır ve MACD hist &lt; 0.</small></span>
+        <div><label><input name="filtreAcik" type="checkbox"> Açık</label></div>
+      </div>
+      <div class="alan">
+        <label for="tf">Mum aralığı</label>
+        <div><select id="tf" name="tf" style="max-width:120px"><option>15m</option><option>1h</option><option>4h</option></select></div>
+      </div>
+      <div class="alan">
+        <label for="rsiUst">RSI üst sınırı<small>LONG için</small></label>
+        <div><input id="rsiUst" name="rsiUst" type="number" step="1"></div>
+      </div>
+      <div class="alan">
+        <label for="rsiAlt">RSI alt sınırı<small>SHORT için</small></label>
+        <div><input id="rsiAlt" name="rsiAlt" type="number" step="1"></div>
+      </div>
+    </section>
+
+    <section class="grup">
+      <h2>Kanal karnesi</h2>
+      <div class="alan">
+        <label for="karneMetni">Karne (JSON)<small>python backtest.py'nin ürettiği kanal_karnesi.json'un içeriği. Boşsa her kanal ters çevrilir.</small></label>
+        <div><textarea id="karneMetni" rows="5" spellcheck="false" placeholder='{"kanallar": [{"etiket": "K1", "sinyal": 142, "ters_net_yuzde": 3.1}]}'></textarea></div>
+      </div>
+      <div class="alan">
+        <label for="karneMinSinyal">En az sinyal<small>Bundan az sinyalli kanal: örnek küçük, pas.</small></label>
+        <div><input id="karneMinSinyal" name="karneMinSinyal" type="number" min="1" step="1"></div>
+      </div>
+    </section>
+
+    <section class="grup">
+      <h2>Risk ve zamanlama</h2>
+      <div class="alan">
+        <label for="tpYuzde">Varsayılan TP<small>Sinyalde hedef yoksa</small></label>
+        <div><input id="tpYuzde" name="tpYuzde" type="number" step="0.1"><span class="birim">%</span></div>
+      </div>
+      <div class="alan">
+        <label for="slYuzde">Varsayılan SL<small>Sinyalde stop yoksa</small></label>
+        <div><input id="slYuzde" name="slYuzde" type="number" step="0.1"><span class="birim">%</span></div>
+      </div>
+      <div class="alan">
+        <label for="maksSapma">En fazla giriş uzaklığı<small>Sinyaldeki giriş piyasadan bu kadar uzaksa eski sinyal sayılır.</small></label>
+        <div><input id="maksSapma" name="maksSapma" type="number" step="1"><span class="birim">%</span></div>
+      </div>
+      <div class="alan">
+        <label for="maksYasSaat">En fazla mesaj yaşı<small>İlk kez görülen mesaj bundan eskiyse işlenmez. 0 = sınır yok.</small></label>
+        <div><input id="maksYasSaat" name="maksYasSaat" type="number" step="1" min="0"><span class="birim">saat</span></div>
+      </div>
+      <div class="alan">
+        <label for="aralikDk">Kontrol aralığı</label>
+        <div><input id="aralikDk" name="aralikDk" type="number" min="1" step="1"><span class="birim">dakika</span></div>
+      </div>
+    </section>
+
+    <div class="kaydet-cubuk"><div>
+      <button type="submit">Kaydet</button>
+      <span id="durum" role="status"></span>
+    </div></div>
+  </form>
+</div>
+<script type="module" src="ayarlar.js"></script>
+</body>
+</html>
